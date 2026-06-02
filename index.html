@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Turtle Fiberglass — Documentation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #F9FAFB;
+      color: #1F2937;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid #E5E7EB;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+      color: #111827;
+    }
+    .brand-mark {
+      width: 32px; height: 32px;
+      background: #059669;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 14px;
+    }
+    .topbar-actions { display: flex; gap: 8px; }
+    .crumb {
+      background: transparent;
+      border: 1px solid #E5E7EB;
+      color: #6B7280;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.15s;
+      text-decoration: none;
+    }
+    .crumb:hover { background: #F3F4F6; color: #111827; }
+
+    /* Layout */
+    .container { max-width: 1100px; margin: 0 auto; padding: 48px 32px 80px; }
+
+    /* Landing */
+    .landing-hero { text-align: center; margin-bottom: 48px; }
+    .landing-hero h1 {
+      font-size: 44px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .landing-hero p {
+      font-size: 17px;
+      color: #6B7280;
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 16px;
+    }
+    @media (max-width: 760px) {
+      .option-grid { grid-template-columns: 1fr; }
+      .landing-hero h1 { font-size: 32px; }
+    }
+
+    .option-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 32px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .option-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(5, 150, 105, 0.10);
+      border-color: #059669;
+    }
+    .option-card .icon-wrap {
+      width: 56px; height: 56px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .option-card.docs .icon-wrap { background: #D1FAE5; color: #059669; }
+    .option-card.video .icon-wrap { background: #DBEAFE; color: #1C77FF; }
+    .option-card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+    .option-card p {
+      color: #6B7280;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .option-card .arrow {
+      color: #059669;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .option-card.video .arrow { color: #1C77FF; }
+
+    /* Section heading */
+    .section-head {
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #E5E7EB;
+    }
+    .section-head h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .section-head p { color: #6B7280; font-size: 15px; }
+
+    /* Docs layout */
+    .docs-layout { display: grid; grid-template-columns: 230px 1fr; gap: 40px; }
+    @media (max-width: 900px) { .docs-layout { grid-template-columns: 1fr; } }
+
+    .toc {
+      position: sticky;
+      top: 100px;
+      align-self: start;
+      font-size: 14px;
+    }
+    .toc-title {
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #9CA3AF;
+      margin-bottom: 12px;
+    }
+    .toc a {
+      display: block;
+      padding: 8px 12px;
+      color: #4B5563;
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      border-radius: 0 6px 6px 0;
+      transition: all 0.12s;
+    }
+    .toc a:hover { background: #F3F4F6; color: #111827; }
+    .toc a.active {
+      background: #ECFDF5;
+      color: #047857;
+      border-left-color: #059669;
+      font-weight: 600;
+    }
+
+    /* Doc content */
+    article h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+      margin-top: 48px;
+      margin-bottom: 16px;
+      padding-top: 12px;
+      letter-spacing: -0.01em;
+    }
+    article h2:first-child { margin-top: 0; }
+    article h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+    article p { margin-bottom: 14px; color: #374151; }
+    article ul, article ol { margin: 12px 0 18px 22px; }
+    article li { margin-bottom: 6px; color: #374151; }
+    article code {
+      background: #F3F4F6;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #1F2937;
+    }
+    article a { color: #059669; text-decoration: none; }
+    article a:hover { text-decoration: underline; }
+
+    .info-box {
+      background: #ECFDF5;
+      border-left: 4px solid #059669;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      color: #065F46;
+      font-size: 14px;
+    }
+    .tip-box {
+      background: #EFF6FF;
+      border-left: 4px solid #1C77FF;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      color: #1E40AF;
+      font-size: 14px;
+    }
+
+    .status-table {
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 18px 0 24px;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .status-table th, .status-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #E5E7EB;
+      vertical-align: top;
+    }
+    .status-table th {
+      background: #F9FAFB;
+      font-weight: 600;
+      color: #6B7280;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .status-table tr:last-child td { border-bottom: none; }
+    .status-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Videos */
+    .placeholder-card {
+      background: #FFFFFF;
+      border: 1px dashed #D1D5DB;
+      border-radius: 14px;
+      padding: 48px 32px;
+      text-align: center;
+      color: #6B7280;
+    }
+    .placeholder-card h3 { color: #111827; font-size: 18px; margin-bottom: 8px; }
+
+    .footer {
+      text-align: center;
+      color: #9CA3AF;
+      font-size: 13px;
+      padding: 32px 16px 16px;
+    }
+
+    /* Page switching */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Print-friendly view (Cmd/Ctrl+P → Save as PDF) */
+    @media print {
+      @page { size: A4; margin: 18mm 16mm; }
+      body { background: #FFFFFF; color: #111827; }
+      .topbar, .footer, #page-home, #page-videos, .toc { display: none !important; }
+      #page-docs { display: block !important; }
+      .container { max-width: 100%; padding: 0; }
+      .docs-layout { display: block; }
+      article h2 { margin-top: 28px; page-break-after: avoid; break-after: avoid-page; }
+      article h3 { page-break-after: avoid; break-after: avoid-page; }
+      article p, article li { orphans: 3; widows: 3; }
+      .info-box, .tip-box, .status-table { page-break-inside: avoid; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">GT</div>
+      <span>Green Turtle Fiberglass — Docs</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="crumb" id="homeBtn" style="display:none">← Back to Home</button>
+      <button class="crumb" onclick="window.print()">Download / Print PDF</button>
+    </div>
+  </header>
+
+  <!-- Landing -->
+  <main class="container page active" id="page-home">
+    <section class="landing-hero">
+      <h1>Welcome to Green Turtle Fiberglass</h1>
+      <p>Your field-service workspace for pool fiberglass projects — from a first lead all the way through estimates, work orders and dispatching crews. Choose how you'd like to get started below.</p>
+    </section>
+
+    <div class="option-grid">
+      <button class="option-card docs" onclick="goTo('docs')">
+        <div class="icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h2>Detailed Documentation</h2>
+        <p>A written guide covering Leads, Customers, Estimates, Documents, Work Orders and the Dispatch Boards (West Palm Beach &amp; Orlando).</p>
+        <span class="arrow">Read the guide →</span>
+      </button>
+
+      <button class="option-card video" onclick="goTo('videos')">
+        <div class="icon-wrap">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        </div>
+        <h2>Walkthrough Videos</h2>
+        <p>Short screen recordings of the most common flows. Being recorded as part of the rollout — check back soon.</p>
+        <span class="arrow">View videos →</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Detailed documentation -->
+  <main class="container page" id="page-docs">
+    <div class="section-head">
+      <h1>Detailed Documentation</h1>
+      <p>Everything you need to operate the Green Turtle Fiberglass app day-to-day.</p>
+    </div>
+
+    <div class="docs-layout">
+      <nav class="toc" id="toc">
+        <div class="toc-title">On this page</div>
+        <a href="#overview" class="active">Overview</a>
+        <a href="#leads">Leads</a>
+        <a href="#customers">Customers</a>
+        <a href="#estimates">Estimates</a>
+        <a href="#estimate-pdfs">Estimate PDFs &amp; Approval</a>
+        <a href="#documents">Documents</a>
+        <a href="#work-orders">Work Orders</a>
+        <a href="#crew">Assigning Crew</a>
+        <a href="#dispatch">Dispatch Boards</a>
+        <a href="#statuses">Status Reference</a>
+      </nav>
+
+      <article>
+        <h2 id="overview">Overview</h2>
+        <p>Green Turtle Fiberglass manages the full lifecycle of a pool fiberglass project in one place. Work flows naturally from left to right through the sidebar:</p>
+        <ul>
+          <li><strong>Leads</strong> — prospective customers you're still qualifying.</li>
+          <li><strong>Customers</strong> — confirmed customers and their pool/site details.</li>
+          <li><strong>Estimates</strong> — quotes built from a menu of services, sent to the customer for approval.</li>
+          <li><strong>Documents</strong> — supporting PDFs attached to a customer.</li>
+          <li><strong>Work Orders</strong> — the actual jobs to be performed, with crews assigned.</li>
+          <li><strong>Dispatch Boards</strong> — drag-and-drop scheduling boards, one per branch (West Palm Beach &amp; Orlando).</li>
+        </ul>
+        <p>The typical journey is: a <strong>lead</strong> comes in → it's converted to a <strong>customer</strong> → an <strong>estimate</strong> is built and sent → once approved it becomes a <strong>work order</strong> → the work order is <strong>scheduled and assigned to a crew</strong> on the dispatch board.</p>
+        <div class="tip-box">Every list page has a <strong>"Contains" filter</strong> under each column header and KPI cards across the top, so you can quickly narrow down records and see totals at a glance.</div>
+
+        <h2 id="leads">Leads</h2>
+        <p>Leads are prospective customers you haven't fully onboarded yet. Open <strong>Leads</strong> from the sidebar to see the pipeline.</p>
+        <h3>Adding a lead</h3>
+        <ol>
+          <li>Click <strong>+ Add Lead</strong>.</li>
+          <li>Fill in the required fields (marked with <code>*</code>) — first name, last name, email, project type and so on.</li>
+          <li>Click <strong>Save</strong>. If a required field is empty you'll get a prompt telling you what's missing, so nothing is saved half-complete.</li>
+        </ol>
+        <h3>Working a lead</h3>
+        <p>Click the eye icon on any row to open the <strong>Lead Detail</strong>. From there you can edit the lead or progress it toward becoming a customer.</p>
+
+        <h2 id="customers">Customers</h2>
+        <p>Customers represent confirmed accounts. Each record holds the contact's name (first + last), contact details, the <strong>branch</strong> (West Palm Beach or Orlando) and pool/site specifics such as linear footage and pool depth.</p>
+        <h3>Creating &amp; editing a customer</h3>
+        <ol>
+          <li>Open <strong>Customers</strong> from the sidebar and use the search / column filters to find an account.</li>
+          <li>Click the eye icon to open the <strong>Customer</strong> detail, or use <strong>Edit Customer</strong> to update details.</li>
+          <li>The branch you set here drives which <strong>Dispatch Board</strong> the customer's work orders appear on.</li>
+        </ol>
+        <div class="info-box">Deleting a customer is a soft-delete — the record is hidden from lists but kept for history, never permanently removed.</div>
+
+        <h2 id="estimates">Estimates</h2>
+        <p>Estimates are quotes built from Green Turtle's service catalog. Open <strong>Estimates</strong> from the sidebar; the KPI cards show Total, Pending Approval, Approved and Archived counts.</p>
+        <h3>Creating an estimate</h3>
+        <ol>
+          <li>Click <strong>+ Add Estimate</strong>.</li>
+          <li><strong>Select the customer first.</strong> The estimate can't be saved without a customer — you'll be prompted if you try.</li>
+          <li>Continue to <strong>Select Services</strong>, where you pick the services to include. Each service has a description, additional notes and a price.</li>
+          <li>Use the per-row <strong>Edit</strong> to adjust a service's details where needed. The summary total updates from the selected services.</li>
+          <li>Save the estimate. It appears in the Estimates list as <em>Pending</em> until the customer responds.</li>
+        </ol>
+        <h3>The estimate detail</h3>
+        <p>Click the eye icon to open an estimate. The detail view is organised into tabs:</p>
+        <ul>
+          <li><strong>Sales Proposal</strong> — the line items and pricing.</li>
+          <li><strong>Customer Selected Details</strong> — exactly which services the customer chose.</li>
+          <li><strong>Estimate Email Log</strong> / <strong>Estimate Viewed Log</strong> — when the estimate was sent and opened.</li>
+          <li><strong>Estimate RO PDF</strong> / <strong>Estimate RS PDF</strong> — the two printable estimate formats (see below).</li>
+          <li><strong>Work Orders Associated</strong> — any work orders created from this estimate.</li>
+        </ul>
+
+        <h2 id="estimate-pdfs">Estimate PDFs &amp; Approval</h2>
+        <p>From the estimate detail, open either the <strong>Estimate RO PDF</strong> or <strong>Estimate RS PDF</strong> tab and click <strong>Download PDF</strong>. The branded estimate opens in a new browser tab — Green Turtle logo, customer details, observations and the full Service Options table.</p>
+        <h3>Saving it as a PDF</h3>
+        <p>On that estimate page, press <strong>Ctrl + P</strong> (or <strong>⌘ + P</strong> on a Mac) and choose <strong>Save as PDF</strong> as the destination. The page is print-styled, so the saved file comes out clean — the toolbar is hidden automatically and only the estimate itself is printed.</p>
+        <h3>Customer approval</h3>
+        <p>The customer reviews the estimate and selects the options they want. Their selections are captured under <strong>Customer Selected Details</strong>; the price the customer sees is driven by the published service pricing (branch / segment / zone discounts × quantity).</p>
+        <div class="tip-box">The figure the customer sees is the published service price — inline price tweaks made while editing are for your own working notes and don't change the customer-facing total.</div>
+
+        <h2 id="documents">Documents</h2>
+        <p>The <strong>Documents</strong> area stores supporting PDFs (contracts, drawings, photos packaged as PDF, etc.) against a customer.</p>
+        <h3>Adding a document</h3>
+        <ol>
+          <li>Open <strong>Documents</strong> → <strong>New Document</strong>.</li>
+          <li>Choose the customer, enter the document name and type, add a description, and upload the PDF.</li>
+          <li>Save. Open any document later from its row to preview or edit it.</li>
+        </ol>
+
+        <h2 id="work-orders">Work Orders</h2>
+        <p>Work Orders are the jobs your crews actually perform. Open <strong>Work Orders</strong> from the sidebar; the KPI cards across the top show Total, Open, Action Pending, Inprogress, Completed and Archived counts.</p>
+        <h3>Creating a work order</h3>
+        <ol>
+          <li>Click <strong>+ New WO</strong>.</li>
+          <li>Pick the customer and fill in the work order details. Required fields are validated on save.</li>
+          <li>Add one or more <strong>jobs</strong> to the work order (each job is a unit of work with its own quantity / price).</li>
+          <li>Save. The work order appears in the list and, once it has a branch, on that branch's Dispatch Board.</li>
+        </ol>
+        <h3>The work order detail</h3>
+        <p>Click the eye icon to open a work order. The header shows totals (Total Jobs, Revenue, Payout, Budgeted Manhours, Material &amp; Overall Cost), followed by the full Work Order Details, the assigned crew, and the list of jobs. Use <strong>Edit</strong> to change details or crew, and <strong>Add Jobs To WO</strong> to append more work.</p>
+        <h3>Archiving</h3>
+        <p>Use the archive icon on a row (or the work order) to retire it. Archiving marks the work order and its jobs as removed and drops it out of the active Total — it moves into the Archived count.</p>
+
+        <h2 id="crew">Assigning Crew</h2>
+        <p>Green Turtle work orders support <strong>multiple crew members</strong> per job. To assign crew:</p>
+        <ol>
+          <li>Open the work order and click <strong>Edit</strong>.</li>
+          <li>In <strong>Assign Crew</strong>, tick one or more crew members (it's a multi-select with checkboxes) and click <strong>OK</strong>. The chosen crew appear as chips.</li>
+          <li>Click <strong>Save</strong>. The full crew list is stored on the work order and cascades to its open jobs.</li>
+        </ol>
+        <div class="info-box">Because a work order can have more than one crew member, the most reliable way to assign or change crew is through the work order's <strong>Edit</strong> screen — that's where the full multi-select lives.</div>
+
+        <h2 id="dispatch">Dispatch Boards</h2>
+        <p>There are two dispatch boards, one per branch — <strong>Dispatch Board WPB</strong> (West Palm Beach) and <strong>Dispatch Board ORL</strong> (Orlando). Use the <strong>West Palm Beach / Orlando</strong> toggle at the top to switch between them; each board shows only that branch's work orders. They work identically.</p>
+        <h3>Reading the board</h3>
+        <ul>
+          <li><strong>Unassigned Tasks</strong> panel on the left lists work orders that still need scheduling.</li>
+          <li>The <strong>calendar</strong> on the right shows scheduled work in Day / Week / Month views.</li>
+          <li><strong>Status</strong> and <strong>Crew</strong> filters (plus search and "Filter by user") keep the board focused.</li>
+        </ul>
+        <h3>Scheduling &amp; rescheduling (drag &amp; drop)</h3>
+        <ol>
+          <li><strong>To schedule</strong> an unassigned work order, drag its card from the Unassigned Tasks panel onto a day/time on the calendar.</li>
+          <li><strong>To reschedule</strong>, drag a work order already on the calendar to a new day/time.</li>
+        </ol>
+        <p>Each change cascades automatically to the work order's open jobs (dates update on both the work order and its jobs).</p>
+        <h3>Opening &amp; reassigning from the board</h3>
+        <p>Tap any task to open its quick-view. From there:</p>
+        <ul>
+          <li><strong>View Work Order</strong> — jumps to the full work order detail.</li>
+          <li><strong>Reassign</strong> — opens the work order detail so you can <strong>Edit → Assign Crew</strong> (the multi-crew picker). This is the recommended way to change who's on a job, since it preserves multi-crew assignments.</li>
+        </ul>
+        <div class="tip-box">For day-to-day dispatching, the two go-to actions are: <strong>drag</strong> a card onto the calendar to schedule it, and <strong>Reassign</strong> (→ Edit → Assign Crew) to set the crew.</div>
+
+        <h2 id="statuses">Status Reference</h2>
+        <h3>Work order statuses</h3>
+        <table class="status-table">
+          <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><span class="status-pill" style="background:#FEF3C7;color:#92400E">Wait List</span></td><td>Logged but not yet dispatched.</td></tr>
+            <tr><td><span class="status-pill" style="background:#FEE2E2;color:#991B1B">Pending Dispatch</span></td><td>Ready to be scheduled / sent to a crew.</td></tr>
+            <tr><td><span class="status-pill" style="background:#DBEAFE;color:#1D4ED8">Dispatched</span></td><td>Scheduled and assigned to a crew.</td></tr>
+            <tr><td><span class="status-pill" style="background:#FFEDD5;color:#EA580C">Started</span></td><td>Crew has begun the work.</td></tr>
+            <tr><td><span class="status-pill" style="background:#EDE9FE;color:#7C3AED">AST</span></td><td>On-site / awaiting next step.</td></tr>
+            <tr><td><span class="status-pill" style="background:#D1FAE5;color:#059669">Completed</span></td><td>Work finished.</td></tr>
+          </tbody>
+        </table>
+        <h3>Estimate statuses</h3>
+        <table class="status-table">
+          <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><span class="status-pill" style="background:#FEF3C7;color:#92400E">Pending</span></td><td>Sent to the customer, awaiting their decision.</td></tr>
+            <tr><td><span class="status-pill" style="background:#DBEAFE;color:#1D4ED8">Estimate Sent</span></td><td>Delivered to the customer.</td></tr>
+            <tr><td><span class="status-pill" style="background:#D1FAE5;color:#059669">Approved</span></td><td>Customer accepted — ready to become a work order.</td></tr>
+            <tr><td><span class="status-pill" style="background:#E5E7EB;color:#374151">Archived</span></td><td>Closed out / no longer active.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="info-box">Need a hand with any of these flows? Walkthrough videos are being added under the <a href="#" onclick="goTo('videos'); return false;">Walkthrough Videos</a> section.</div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Walkthrough videos -->
+  <main class="container page" id="page-videos">
+    <div class="section-head">
+      <h1>Walkthrough Videos</h1>
+      <p>Short screen recordings of the most common flows in the app.</p>
+    </div>
+    <div class="placeholder-card">
+      <h3>Coming soon</h3>
+      <p>Walkthrough videos for Leads, Customers, Estimates, Work Orders and the Dispatch Boards are being recorded as part of the rollout and will appear here.</p>
+      <p style="margin-top:14px">In the meantime, the <a href="#" onclick="goTo('docs'); return false;" style="color:#059669;font-weight:600;text-decoration:none">Detailed Documentation</a> covers every flow step-by-step.</p>
+    </div>
+    <div class="footer">More walkthroughs will be added as the rollout continues.</div>
+  </main>
+
+  <script>
+    function goTo(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.getElementById('homeBtn').style.display = (page === 'home') ? 'none' : 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.getElementById('homeBtn').addEventListener('click', () => goTo('home'));
+
+    // Scroll-spy for the docs TOC
+    const sectionIds = ['overview','leads','customers','estimates','estimate-pdfs','documents','work-orders','crew','dispatch','statuses'];
+    window.addEventListener('scroll', () => {
+      const page = document.getElementById('page-docs');
+      if (!page || !page.classList.contains('active')) return;
+      const links = document.querySelectorAll('#toc a');
+      const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+      let current = sections[0];
+      const y = window.scrollY + 140;
+      for (const s of sections) if (s.offsetTop <= y) current = s;
+      if (!current) return;
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+    });
+
+    // Smooth scroll for TOC links
+    document.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        const t = document.querySelector(href);
+        if (t) window.scrollTo({ top: t.offsetTop - 100, behavior: 'smooth' });
+      }
+    }));
+  </script>
+
+</body>
+</html>
