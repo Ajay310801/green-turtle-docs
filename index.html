@@ -276,6 +276,52 @@
       color: #6B7280;
     }
     .placeholder-card h3 { color: #111827; font-size: 18px; margin-bottom: 8px; }
+    .video-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    .video-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .video-card-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid #F3F4F6;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .video-card-head .num {
+      width: 32px; height: 32px;
+      background: #DBEAFE;
+      color: #1C77FF;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .video-card-head h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+    .video-card-head p {
+      color: #6B7280;
+      font-size: 13px;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-bottom: 62.5%;
+      height: 0;
+    }
+    .video-frame iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
 
     .footer {
       text-align: center;
@@ -338,7 +384,7 @@
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
         </div>
         <h2>Walkthrough Videos</h2>
-        <p>Short screen recordings of the most common flows. Being recorded as part of the rollout — check back soon.</p>
+        <p>Four short Loom recordings — Leads, Customers, Estimates and Documents.</p>
         <span class="arrow">View videos →</span>
       </button>
     </div>
@@ -516,13 +562,73 @@
   <main class="container page" id="page-videos">
     <div class="section-head">
       <h1>Walkthrough Videos</h1>
-      <p>Short screen recordings of the most common flows in the app.</p>
+      <p>Short Loom recordings covering each of the main flows in the app. Click play on any video below.</p>
     </div>
-    <div class="placeholder-card">
-      <h3>Coming soon</h3>
-      <p>Walkthrough videos for Leads, Customers, Estimates, Work Orders and the Dispatch Boards are being recorded as part of the rollout and will appear here.</p>
-      <p style="margin-top:14px">In the meantime, the <a href="#" onclick="goTo('docs'); return false;" style="color:#059669;font-weight:600;text-decoration:none">Detailed Documentation</a> covers every flow step-by-step.</p>
+
+    <div class="docs-layout">
+      <nav class="toc" id="toc-videos">
+        <div class="toc-title">Videos</div>
+        <a href="#vid-leads" class="active">1. Leads</a>
+        <a href="#vid-customers">2. Customers</a>
+        <a href="#vid-estimates">3. Estimates</a>
+        <a href="#vid-documents">4. Documents</a>
+      </nav>
+
+      <div class="video-grid">
+        <div class="video-card" id="vid-leads">
+          <div class="video-card-head">
+            <div class="num">1</div>
+            <div>
+              <h3>Leads</h3>
+              <p>Capturing a new lead, sending SPA questionnaire forms, and moving leads through the pipeline.</p>
+            </div>
+          </div>
+          <div class="video-frame">
+            <iframe src="https://www.loom.com/embed/9527d0be3fd4406ca99949a009d37fc6" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="video-card" id="vid-customers">
+          <div class="video-card-head">
+            <div class="num">2</div>
+            <div>
+              <h3>Customers</h3>
+              <p>Working with the customers list, filters, custom fields, notes and the customer detail view.</p>
+            </div>
+          </div>
+          <div class="video-frame">
+            <iframe src="https://www.loom.com/embed/25e086696d44441bb95e9c6362225f70" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="video-card" id="vid-estimates">
+          <div class="video-card-head">
+            <div class="num">3</div>
+            <div>
+              <h3>Estimates</h3>
+              <p>Creating an estimate, selecting services, sending RO / RS emails and converting to a work order.</p>
+            </div>
+          </div>
+          <div class="video-frame">
+            <iframe src="https://www.loom.com/embed/764b1672559541a7b86e9ab92f1b0a47" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="video-card" id="vid-documents">
+          <div class="video-card-head">
+            <div class="num">4</div>
+            <div>
+              <h3>Documents</h3>
+              <p>Creating documents, uploading PDFs, sending for signature and approving contracts.</p>
+            </div>
+          </div>
+          <div class="video-frame">
+            <iframe src="https://www.loom.com/embed/a9a2021068ab49fe8af944fb51b1d3af" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
     </div>
+
     <div class="footer">More walkthroughs will be added as the rollout continues.</div>
   </main>
 
